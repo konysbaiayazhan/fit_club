@@ -36,6 +36,7 @@ if ($isEdit && $_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_check();
     $old = [
         'title'        => trim($_POST['title'] ?? ''),
         'category'     => $_POST['category'] ?? '',
@@ -106,6 +107,7 @@ require 'includes/header.php';
     <div class="container">
       <div class="card" style="max-width:620px">
         <form method="post" action="admin_class_edit.php<?= $isEdit ? '?id=' . $id : '' ?>" novalidate>
+            <?= csrf_field() ?>
           <div class="<?= field_class($errors, 'title') ?>">
             <label for="title">Атауы</label>
             <input type="text" id="title" name="title" value="<?= e($old['title']) ?>">
