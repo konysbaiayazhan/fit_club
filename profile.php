@@ -30,6 +30,8 @@ require 'includes/header.php';
         <p><strong>Рөлі:</strong> <?= $user['role'] === 'admin' ? 'Әкімші' : 'Мүше' ?></p>
         <p><strong>Тіркелген күні:</strong> <?= e(date('d.m.Y', strtotime($user['created_at']))) ?></p>
         <br>
+        <a href="my_membership.php" class="btn btn-primary btn-sm">Менің абонементім</a>
+        <a href="my_classes.php" class="btn btn-primary btn-sm">Менің жаттығуларым</a>
         <a href="logout.php" class="btn btn-outline btn-sm">Шығу</a>
       </div>
     </div>
