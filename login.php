@@ -11,6 +11,7 @@ $old = ['email' => ''];
 $registered = isset($_GET['registered']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_check();
     $email    = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
     $old['email'] = $email;
@@ -52,6 +53,7 @@ require 'includes/header.php';
       <?php endif; ?>
 
       <form method="post" action="login.php" data-validate novalidate>
+          <?= csrf_field() ?>
         <div class="<?= field_class($errors, 'email') ?>">
           <label for="email">Email</label>
           <input type="email" id="email" name="email" value="<?= e($old['email']) ?>" placeholder="name@mail.com">
