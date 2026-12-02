@@ -80,7 +80,14 @@ function page_url(int $p): string
     $query['page'] = $p;
     return 'classes.php?' . http_build_query($query);
 }
-
+// Қолданушы жазылған жаттығулар және бір реттік хабарлама
+$myBooked = [];
+if (is_logged_in()) {
+    $s = $pdo->prepare("SELECT class_id FROM class_bookings WHERE user_id = ? AND status = 'booked'");
+    $s->execute([$_SESSION['user_id']]);
+    $myBooked = $s->fetchAll(PDO::FETCH_COLUMN);
+}
+$flash = flash_get();
 require 'includes/header.php';
 ?>
 
@@ -93,6 +100,9 @@ require 'includes/header.php';
 
   <section>
     <div class="container">
+        <?php if ($flash): ?>
+          <div class="alert alert-<?= e($flash['type']) ?>"><?= e($flash['text']) ?></div>
+        <?php endif; ?>
       <form method="get" action="classes.php" class="filters">
         <input type="search" name="q" value="<?= e($q) ?>" placeholder="Жаттығу немесе жаттықтырушы іздеу...">
         <select name="category">
@@ -127,7 +137,19 @@ require 'includes/header.php';
             <span>🕒 <?= e(date('d.m.Y H:i', strtotime($c['start_time']))) ?> · <?= (int)$c['duration_min'] ?> мин</span>
             <span class="spots<?= $c['spots_left'] <= 2 ? ' low' : '' ?>">Бос орын: <?= max(0, (int)$c['spots_left']) ?> / <?= (int)$c['capacity'] ?></span>
           </div>
-          <a href="login.php" class="btn btn-primary btn-sm">Жазылу</a>
+          <?php if (!is_logged_in()): ?>
+             <a href="login.php" class="btn btn-primary btn-sm">Кіріп жазылу</a>
+          <?php elseif (in_array($c['id'], $myBooked)): ?>
+             <span class="btn btn-outline btn-sm" style="cursor:default">✓ Жазылғансыз</span>
+          <?php elseif ($c['spots_left'] <= 0): ?>
+             <span class="btn btn-outline btn-sm" style="cursor:default">Орын жоқ</span>
+          <?php else: ?>
+             <form method="post" action="enroll.php">
+                <?= csrf_field() ?>
+                    <input type="hidden" name="class_id" value="<?= (int)$c['id'] ?>">
+                    <button type="submit" class="btn btn-primary btn-sm">Жазылу</button>
+              </form>
+           <?php endif; ?>
         </article>
         <?php endforeach; ?>
       </div>
