@@ -74,7 +74,7 @@
 SQL-скрипт: [database/schema.sql](database/schema.sql)
 
 ## Жоба құрылымы 
-
+```
 fit-club/
 ├── assets/
 │   ├── css/style.css
@@ -107,7 +107,7 @@ fit-club/
 ├── admin_class_edit.php  # әкімші: жаттығу қосу және өзгерту
 ├── admin_class_delete.php # әкімші: жаттығуды өшіру
 └── README.md
-
+```
 
 ## Даму жоспары
 
