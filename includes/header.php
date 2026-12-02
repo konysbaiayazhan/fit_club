@@ -7,7 +7,7 @@ $active    = $active ?? '';
 
 $menu = [
     'home'     => ['index.php',          'Басты бет'],
-    'plans'    => ['index.php#plans',    'Абонементтер'],
+    'plans'    => ['plans.php',    'Абонементтер'],
     'trainers' => ['index.php#trainers', 'Жаттықтырушылар'],
     'classes'  => ['classes.php',        'Жаттығулар'],
 ];
@@ -27,7 +27,7 @@ $menu = [
       <button class="burger" aria-label="Мәзір">☰</button>
       <ul class="nav-links">
         <li><a href="index.php"<?= $active === 'home' ? ' class="active"' : '' ?>>Басты бет</a></li>
-        <li><a href="index.php#plans">Абонементтер</a></li>
+        <li><a href="plans.php">Абонементтер</a></li>
         <li><a href="index.php#trainers">Жаттықтырушылар</a></li>
         <li><a href="classes.php"<?= $active === 'classes' ? ' class="active"' : '' ?>>Жаттығулар</a></li>
         <?php if (is_logged_in()): ?>
