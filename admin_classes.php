@@ -55,6 +55,7 @@ require 'includes/header.php';
               <td class="actions">
                 <a href="admin_class_edit.php?id=<?= (int)$r['id'] ?>" class="btn btn-outline btn-sm">Өзгерту</a>
                 <form method="post" action="admin_class_delete.php" onsubmit="return confirm('Жаттығуды өшіресіз бе?');">
+                    <?= csrf_field() ?>
                   <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
                   <button type="submit" class="btn btn-danger btn-sm">Өшіру</button>
                 </form>
