@@ -10,6 +10,7 @@ $errors = [];
 $old = ['full_name' => '', 'email' => '', 'phone' => ''];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_check();
     $full_name = trim($_POST['full_name'] ?? '');
     $email     = trim($_POST['email'] ?? '');
     $phone     = trim($_POST['phone'] ?? '');
@@ -63,6 +64,7 @@ require 'includes/header.php';
       <p class="sub">Fit Club мүшесі болыңыз</p>
 
       <form method="post" action="register.php" data-validate novalidate>
+          <?= csrf_field() ?>
         <div class="<?= field_class($errors, 'full_name') ?>">
           <label for="full_name">Аты-жөні</label>
           <input type="text" id="full_name" name="full_name" value="<?= e($old['full_name']) ?>" placeholder="Аты-жөніңіз">
